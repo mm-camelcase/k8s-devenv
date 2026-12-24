@@ -1,0 +1,12 @@
+replicaCount: 1
+
+image:
+  pullPolicy: Always
+  tag: latest
+
+spring:
+  profile: "devenv"
+
+
+# the image is public, so no pull secret is needed
+imagePullSecrets: []

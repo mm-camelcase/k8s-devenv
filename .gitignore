@@ -1,0 +1,18 @@
+# credentials
+.env
+.env.*
+*secret*.yaml
+*secret*.yml
+*.pem
+*.key
+kubeconfig
+
+# large media is hosted elsewhere
+*.mp4
+*.mov
+
+# editor and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
