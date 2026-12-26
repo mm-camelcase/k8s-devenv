@@ -1,18 +1,23 @@
-# Kubernetes Development Environment (k8s-devenv)
+<h1 align="center">Kubernetes Development Environment (k8s-devenv)</h1>
 
-Shell scripts that set up a local Kubernetes development environment on minikube with one command. `./devenv.sh` starts the cluster, installs PostgreSQL and one service with Helm, and forwards their ports to your machine.
+<p align="center">
+  <strong>A local Kubernetes development environment on minikube.</strong><br>
+  Shell scripts that set it up with one command. <code>./devenv.sh</code> starts the cluster, installs PostgreSQL and one service with Helm, and forwards their ports to your machine.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Last verified in December 2024. A fresh run is not expected to work today. See [Limits](#limits). |
-| **Stack** | Bash, minikube, kubectl, Helm, Skaffold, PostgreSQL |
-| **Run it** | `./devenv.sh`. Read [Limits](#limits) first. |
-| **Check it** | A syntax check of every script. The command is under [Work on it](#work-on-it). |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | [MIT](LICENSE) |
+<p align="center">
+  <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white">
+  <img alt="Helm" src="https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=white">
+  <img alt="Skaffold" src="https://img.shields.io/badge/Skaffold-2AA2D6?logo=skaffold&logoColor=white">
+</p>
 
-> [!NOTE]
-> A fresh run is not expected to work today. The `user-service` Helm chart cannot be pulled without authentication, and the pinned PostgreSQL chart points at an image tag that has moved. See [Limits](#limits).
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#use-the-environment">Use the environment</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
 
 <p align="center">
   <picture>
@@ -20,6 +25,10 @@ Shell scripts that set up a local Kubernetes development environment on minikube
     <img src="docs/readme/overview-light.svg" width="560" alt="Diagram: On the developer machine, devenv.sh installs PostgreSQL and user-service with Helm, and Skaffold builds and deploys code with run, dev or debug. Both act on minikube, in the namespace devenv, where user-service, a Spring Boot service, uses PostgreSQL with the database devenvdb. Port-forwards bring three ports back to the developer machine: 8080 for a browser, 5005 for a JVM debugger and 5432 for a database client.">
   </picture>
 </p>
+
+**Status:** last verified in December 2024. A fresh run is not expected to work today: the `user-service` Helm chart cannot be pulled without authentication, and the pinned PostgreSQL chart points at an image tag that has moved. See [Limits](#limits).
+
+**Stack:** Bash, Kubernetes on minikube, kubectl, Helm, Skaffold, PostgreSQL.
 
 ## What it shows
 
