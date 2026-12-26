@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 362" width="560" height="362" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title id="t">How k8s-devenv works</title>
+<desc id="d">On the developer machine, devenv.sh installs PostgreSQL and user-service with Helm, and Skaffold builds and deploys code with run, dev or debug. Both act on minikube, in the namespace devenv, where user-service, a Spring Boot service, uses PostgreSQL with the database devenvdb. Port-forwards bring three ports back to the developer machine: 8080 for a browser, 5005 for a JVM debugger and 5432 for a database client.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b3a99d"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 0 5 10 10z" fill="#b3a99d"/></marker>
+<style>
+.l{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#b3a99d}
+.t{font-size:16px;font-weight:600;fill:#f4efe8}
+.n{font-size:12.5px;fill:#b3a99d}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12.5px;font-weight:600;fill:#ff8a5c}
+.w{font-size:11.5px;font-weight:600;fill:#ff8a5c}
+</style>
+</defs>
+<rect x="1" y="1" width="558" height="360" rx="14" fill="#16130f" stroke="#3a332c" stroke-width="2"/>
+<rect x="20" y="18" width="253" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="l" x="34" y="40">SET UP</text>
+<text class="t" x="34" y="63">devenv.sh</text>
+<text class="n" x="34" y="84">one command, Helm installs</text>
+<rect x="287" y="18" width="253" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="l" x="301" y="40">CODE</text>
+<text class="t" x="301" y="63">Skaffold</text>
+<text class="n" x="301" y="84">run, dev, debug</text>
+<line x1="280" y1="102" x2="280" y2="126" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="w" x="292" y="119">install, build and deploy</text>
+<rect x="20" y="130" width="520" height="120" rx="12" fill="#1c1814" stroke="#4a4037"/>
+<circle cx="42" cy="152" r="4.5" fill="#ff8a5c"/>
+<text class="l" x="54" y="156">MINIKUBE</text>
+<text class="n" x="522" y="156" text-anchor="end">namespace devenv</text>
+<rect x="36" y="170" width="237" height="64" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="50" y="196">user-service</text>
+<text class="n" x="50" y="217">Spring Boot</text>
+<line x1="275" y1="202" x2="283" y2="202" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="287" y="170" width="237" height="64" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="301" y="196">PostgreSQL</text>
+<text class="n" x="301" y="217">database devenvdb</text>
+<line x1="280" y1="256" x2="280" y2="276" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#b)"/>
+<text class="w" x="292" y="269">port-forwards to your machine</text>
+<rect x="20" y="280" width="164" height="64" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="34" y="306">Browser</text>
+<text class="n" x="34" y="327">port 8080</text>
+<rect x="198" y="280" width="164" height="64" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="212" y="306">JVM debugger</text>
+<text class="n" x="212" y="327">port 5005</text>
+<rect x="376" y="280" width="164" height="64" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="390" y="306">DB client</text>
+<text class="n" x="390" y="327">port 5432</text>
+</svg>
