@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if ! minikube status; then
 	echo "Starting local cluster..."

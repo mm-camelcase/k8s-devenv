@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 DIR=$(dirname "$0")
 
@@ -16,11 +17,7 @@ export RESOURCES_DIR="$DIR/resources"
 bash "$DIR/scripts/start-minikube.sh"
 
 # check context(cluster) is minikube
-bash "$DIR/scripts/check-context.sh" "$MINIKUBE_CTX"
-retVal=$?
-if [ $retVal -ne 0 ]; then
-    exit 1;
-fi
+bash "$DIR/scripts/check-context.sh" "$MINIKUBE_CTX" || exit 1
 
 # dev namespace
 kubectl apply -f "$DIR/resources/namespace-devenv.json"

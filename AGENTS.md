@@ -22,7 +22,7 @@ Shell scripts that set up a local Kubernetes development environment on minikube
 - Never: weaken a test, lint rule or check to make it pass.
 <!-- agent-standards:end -->
 - `./devenv.sh` and the scripts in `scripts/` change the machine they run on. They start minikube, install Helm releases into the `devenv` namespace and start port-forwards in the background. Ask before you run any of them.
-- `scripts/kill-port-forwards.sh` stops every `kubectl port-forward` process on the machine, not only the ones this repo started.
+- `scripts/kill-port-forwards.sh` stops only the `kubectl port-forward` processes that `scripts/port-forwards.sh` recorded. `scripts/kill-sk-port-forwards.sh` stops every Skaffold `--port-forward` process on the machine.
 - The README says a fresh run is not expected to work today, and why. Keep that section true. Do not write that the environment works unless you ran it and show the output.
 - `devenv.sh` is the one entry point. It calls the scripts in `scripts/` in order. Steps go in `scripts/`. Settings go in `resources/`.
 - `DOCKER_USERNAME` and `DOCKER_PASSWORD` come from the environment only. Never write them to a file. Do not loosen `.gitignore`.
