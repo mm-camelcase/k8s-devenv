@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 DIR=$(dirname "$0")
 
@@ -16,17 +17,14 @@ export RESOURCES_DIR="$DIR/resources"
 bash "$DIR/scripts/start-minikube.sh"
 
 # check context(cluster) is minikube
-bash "$DIR/scripts/check-context.sh" "$MINIKUBE_CTX"
-retVal=$?
-if [ $retVal -ne 0 ]; then
-    exit 1;
-fi
+bash "$DIR/scripts/check-context.sh" "$MINIKUBE_CTX" || exit 1
 
 # dev namespace
 kubectl apply -f "$DIR/resources/namespace-devenv.json"
 
 # optional Docker Hub login (helps avoid image pull rate limits)
-bash "$DIR/scripts/docker-login.sh"
+# The images are public, so a failed login is not a reason to stop.
+bash "$DIR/scripts/docker-login.sh" || echo "Carrying on without the Docker Hub login."
 
 # add Helm repos
 bash "$DIR/scripts/add-helm-repos.sh"

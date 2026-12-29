@@ -149,7 +149,7 @@ minikube delete
 
   There may be others, because nothing has been run since.
 - **The database step is not fully idempotent.** The password and the persistent volume may need attention. See [configure-db.sh](scripts/configure-db.sh).
-- **The setup stops other port-forwards.** `devenv.sh` runs [kill-port-forwards.sh](scripts/kill-port-forwards.sh), which stops every `kubectl port-forward` process on the machine, not only the ones this repo started.
+- **The setup stops other port-forwards.** `devenv.sh` runs [kill-port-forwards.sh](scripts/kill-port-forwards.sh), which stops only the `kubectl port-forward` processes this repo started. It also runs [kill-sk-port-forwards.sh](scripts/kill-sk-port-forwards.sh), which stops every Skaffold process on the machine that uses `--port-forward`.
 - **Local use only.** The database user and its password are throwaway values for minikube.
 - **No tests.** The check reads every script for syntax errors and starts nothing.
 

@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Optional. The images this environment uses are public.
 # A Docker Hub login only helps to avoid pull rate limits.

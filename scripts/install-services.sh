@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # image in public repo
 helm upgrade --install -n devenv user-service oci://ghcr.io/mm-camelcase/helm-charts/user-service --devel -f "$RESOURCES_DIR/devenv-values.yaml"
