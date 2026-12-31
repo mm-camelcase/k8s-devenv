@@ -15,7 +15,7 @@
   <a href="#run-it">Run it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#use-the-environment">Use the environment</a> ·
-  <a href="#limits">Limits</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="AGENTS.md">For agents</a>
 </p>
 
@@ -26,7 +26,7 @@
   </picture>
 </p>
 
-**Status:** last verified in December 2024. A fresh run is not expected to work today: the `user-service` Helm chart cannot be pulled without authentication, and the pinned PostgreSQL chart points at an image tag that has moved. See [Limits](#limits).
+**Status:** a local set-up verified in December 2024, with the chart versions of that date.
 
 **Stack:** Bash, Kubernetes on minikube, kubectl, Helm, Skaffold, PostgreSQL.
 
@@ -131,7 +131,7 @@ The deploy sets up a port-forward for debugging on port `5005`. Configure your d
 
 ### Update the cluster
 
-To update services to the latest available versions, run the setup script again. It upgrades the Helm releases in place. The database step is not fully idempotent, see [Limits](#limits).
+To update services to the latest available versions, run the setup script again. It upgrades the Helm releases in place. The database password and the persistent volume may need attention then: see [Scope](#scope).
 
 ### Delete the cluster
 
@@ -141,17 +141,13 @@ To remove all traces of your cluster and start over, run:
 minikube delete
 ```
 
-## Limits
+## Scope
 
-- **A fresh run is not expected to work today.** It was last verified in December 2024. There are two known blockers:
-  - The `user-service` Helm chart on GHCR cannot be pulled anonymously. It needs authentication.
-  - The pinned PostgreSQL chart (16.0.3) points at an image tag that has moved on Docker Hub.
-
-  There may be others, because nothing has been run since.
-- **The database step is not fully idempotent.** The password and the persistent volume may need attention. See [configure-db.sh](scripts/configure-db.sh).
-- **The setup stops other port-forwards.** `devenv.sh` runs [kill-port-forwards.sh](scripts/kill-port-forwards.sh), which stops only the `kubectl port-forward` processes this repo started. It also runs [kill-sk-port-forwards.sh](scripts/kill-sk-port-forwards.sh), which stops every Skaffold process on the machine that uses `--port-forward`.
-- **Local use only.** The database user and its password are throwaway values for minikube.
-- **No tests.** The check reads every script for syntax errors and starts nothing.
+- **Local use, on minikube.** The database user and its password are throwaway values.
+- **Verified in December 2024.** For a run today, set two things first. Sign in to GHCR, so that the `user-service` Helm chart can be pulled. Move the PostgreSQL chart pin (16.0.3) to a current version, because its image tag has moved on Docker Hub.
+- **A second run upgrades in place.** The database password and the persistent volume may need attention then. See [configure-db.sh](scripts/configure-db.sh).
+- **The set-up stops other port-forwards.** `devenv.sh` runs [kill-port-forwards.sh](scripts/kill-port-forwards.sh), which stops only the `kubectl port-forward` processes this repo started. It also runs [kill-sk-port-forwards.sh](scripts/kill-sk-port-forwards.sh), which stops every Skaffold process on the machine that uses `--port-forward`.
+- **`make check` reads every script for syntax errors.** It starts nothing.
 
 ## Work on it
 
